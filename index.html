@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            color: #333;
+            min-height: 100vh;
+            /* soft, romantic sky-like gradient */
+            background: linear-gradient(135deg, #fde1e3, #f8cdda, #fbe9e7);
+            background-attachment: fixed;
+        }
+
+        /* soft light “weather” glow in the background */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            top: -50px;
+            left: -50px;
+            width: 200%;
+            height: 200%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.35;
+            background-repeat: no-repeat;
+        }
+
+        body::before {
+            background-image:
+                radial-gradient(circle at 10% 20%, #ffffff 0, transparent 55%),
+                radial-gradient(circle at 80% 0%, #ffffff 0, transparent 55%);
+            filter: blur(3px);
+        }
+
+        body::after {
+            background-image:
+                radial-gradient(circle at 20% 80%, #ffcdd2 0, transparent 60%),
+                radial-gradient(circle at 75% 95%, #ffccbc 0, transparent 65%);
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Page 1 */
+        .intro-title {
+            font-family: "Dancing Script", cursive;
+            font-size: 32px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .envelope {
+            width: 260px;
+            height: 160px;
+            border-radius: 12px;
+            border: 1px solid rgba(181, 126, 137, 0.3);
+            background: rgba(255, 245, 245, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .envelope span {
+            font-size: 40px;
+        }
+
+        .open-btn {
+            padding: 12px 32px;
+            border-radius: 999px;
+            border: none;
+            background: #c76b7a;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .open-btn:hover {
+            background: #b25969;
+        }
+
+        /* Page 2 */
+        .letter-wrapper {
+            max-width: 720px;
+            width: 100%;
+        }
+
+        .letter-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px 24px;
+            border: 1px solid #e0c9c9;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+        }
+
+        .letter-heading {
+            font-family: "Dancing Script", cursive;
+            font-size: 30px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .letter-body {
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .letter-body p {
+            margin-bottom: 16px;
+        }
+
+        .signature {
+            margin-top: 24px;
+            text-align: right;
+            font-family: "Dancing Script", cursive;
+            font-size: 24px;
+        }
+
+        .rose {
+            text-align: center;
+            font-size: 34px;
+            margin-top: 10px;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-4px) rotate(3deg);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .letter-card {
+                padding: 24px 18px;
+            }
+            .letter-heading {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1 -->
+    <div class="page" id="page1">
+        <div class="envelope">
+            <span>💌</span>
+        </div>
+        <h1 class="intro-title">I have something to say to you.</h1>
+        <button class="open-btn" onclick="openLetter()">Open</button>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page hidden" id="page2">
+        <div class="letter-wrapper">
+            <div class="letter-card">
+                <h2 class="letter-heading">My dearest,</h2>
+                <div class="letter-body">
+                    <p>
+                        I truly believe in Taqdir—that Allah writes our stories in such breathtaking ways just to leave us in awe. Before we met, I was carrying the weight of past traumas, feeling lost and unheard. Then Allah sent you, and for the first time, I felt seen. I found a sanctuary in you—someone who hears me even in my silence and holds me up when I’m low.
+                    </p>
+
+                    <p>
+                        I have always tried to return the immense care you show me. I deeply regret the moments when I’ve been the cause of your tears, but please know that my heart’s greatest mission is your happiness. For as long as I live, I promise to spend my days trying to make you smile.
+                    </p>
+
+                    <p>
+                        Thank you for tonight. You gave me a night beyond my wildest dreams. Your softness, your warmth, and your care made our first date something I will cherish forever.
+                    </p>
+
+                    <p>
+                        I love you, my moonpie, my sweetheart, my jaaneman, and my entire universe. May that beautiful smile never leave your face, in this life and the next.
+                    </p>
+                </div>
+
+                <div class="signature">
+                    Yours always
+                </div>
+
+                <div class="rose">
+                    🌹
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById("page1").classList.add("hidden");
+            document.getElementById("page2").classList.remove("hidden");
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
